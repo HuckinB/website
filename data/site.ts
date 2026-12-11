@@ -12,6 +12,7 @@ export const site = {
   socials: [
     { label: "GitHub", href: "https://github.com/HuckinB", icon: "github" },
     { label: "X", href: "https://twitter.com/OfficialHuckinB", icon: "x" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/huckinb/", icon: "linkedin" },
     { label: "Discord", href: "https://discord.com/users/228575716214702080", icon: "discord" },
   ],
 };
@@ -135,15 +136,22 @@ export const roleGroups: RoleGroup[] = [
     roles: [{ role: "Developer", note: "Built a custom police and EMS MDT, a banking system linked to lb-phone, and a self-storage system, all on QBox." }],
   },
   {
+    org: "Kartify",
+    href: "https://kartify.live",
+    period: "Oct 2024 - Present",
+    roles: [{ role: "Project founder / developer", note: "Design and build the full-stack platform for logging and analysing karting performance, with integrations for TeamSport, AlphaTiming, Discord and YouTube. Run the infrastructure on Docker, Redis, PostgreSQL and Cloudflare, and lead product direction with a small team." }],
+  },
+  {
     org: "The Light, Banbury",
     period: "Mar 2022 - May 2026",
     roles: [
       { role: "Climbing Team Leader", period: "Jul 2024 - May 2026", note: "Led and instructed all climbing sessions, keeping participants safe and following rescue training protocols. Built a system to track climbing wall and belay maintenance." },
       { role: "Leisure Technician", period: "Apr 2024 - May 2026", note: "Primary technician for the bowling lanes, coordinating site maintenance." },
-      { role: "Team Member", period: "Mar 2022 - Apr 2024", note: "Managed leisure bookings and covered bar service and cinema support." },
+      { role: "Highly Skilled Team Member", period: "Feb 2024 - Apr 2024", note: "Managed leisure-activity bookings and covered bar service and cinema support." },
+      { role: "Experienced Team Member", period: "Mar 2022 - Feb 2024", note: "Managed leisure-activity bookings and covered bar service and cinema support." },
     ],
   },
-  { org: "McDonalds", period: "2020 - 2022", roles: [{ role: "Crew Member", note: "Kitchen, drive thru and counter, and training new crew." }] },
+  { org: "McDonalds", period: "Oct 2020 - Mar 2022", roles: [{ role: "Crew Member", note: "Kitchen, drive thru and counter, and training new crew." }] },
   { org: "MFA Bowl", period: "2017 - 2018", roles: [{ role: "Team Member", note: "Hosted parties and learned to maintain the lanes and machines." }] },
 ];
 
@@ -169,9 +177,9 @@ export type PastProject = { name: string; period: string; blurb: string; tags: s
 export const pastProjects: PastProject[] = [
   {
     name: "SimulatorHits",
-    period: "2020 - 2021",
+    period: "2021 - 2025",
     blurb:
-      "A community-run radio station. I built its API, staff panel and website, and its Discord bot: listener song requests, now playing and schedule, presenter timetable, a knowledge base, support tickets and Discord role sync.",
+      "A community-run radio station. I built its API, staff panel and website, and its Discord bot: listener song requests, now playing and schedule, presenter timetable, a knowledge base, support tickets and Discord role sync. We closed the station in 2025 as running costs rose and funding ran out.",
     tags: ["Laravel", "Node.js", "Discord.js", "REST API"],
   },
   {

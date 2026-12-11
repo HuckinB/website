@@ -41,7 +41,9 @@ export default function Home() {
         <meta property="og:title" content={`${site.name} | Web developer`} />
         <meta property="og:description" content={site.tagline} />
         <meta property="og:type" content="website" />
-        <link rel="icon" href="/favicon.png" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </Head>
 
       <div className="relative min-h-screen overflow-x-hidden bg-[radial-gradient(hsl(0_0%_100%/0.07)_1px,transparent_1px)] [background-size:22px_22px]">
@@ -240,7 +242,7 @@ export default function Home() {
               <div className="flex gap-4">
                 {site.socials.map((s) => (
                   <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="text-muted-foreground hover:text-primary">
-                    <BrandIcon name={s.icon as "github" | "x" | "discord"} className="h-6 w-6" />
+                    <BrandIcon name={s.icon as "github" | "x" | "discord" | "linkedin"} className="h-6 w-6" />
                   </a>
                 ))}
               </div>
