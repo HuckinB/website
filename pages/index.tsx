@@ -1,11 +1,14 @@
+import { useState } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUpRightFromSquare, faEnvelope } from "@fortawesome/pro-duotone-svg-icons";
 import { Typed } from "@/components/Typed";
+import { Lightbox } from "@/components/Lightbox";
 import { ContactForm } from "@/components/ContactForm";
 import { BrandIcon } from "@/components/Icons";
 import { gallery, pastProjects, process as steps, projects, roleGroups, services, site, skills } from "@/data/site";
+import type { Photo } from "@/data/site";
 
 const tilt = [-2.2, 1.4, -1, 2, -1.6, 0.8, 1.8, -0.6];
 const rot = (i: number) => ({ transform: `rotate(${tilt[i % tilt.length]}deg)` });
@@ -30,6 +33,7 @@ function Heading({ children, note }: { children: React.ReactNode; note: string }
 }
 
 export default function Home() {
+  const [preview, setPreview] = useState<Photo | null>(null);
   const years = new Date().getFullYear() - site.codingSince;
   return (
     <>
@@ -82,15 +86,15 @@ export default function Home() {
 
             <div className="relative mx-auto h-[26rem] w-full max-w-md">
               <figure className="absolute left-0 top-4 w-60 bg-white p-2 pb-9 shadow-xl shadow-black/50" style={{ transform: "rotate(-2deg)" }}>
-                <div className="relative aspect-[4/3]">
+                <button type="button" onClick={() => setPreview(gallery[0])} aria-label="View larger: {gallery[0].caption}" className="relative block aspect-[4/3] w-full cursor-zoom-in">
                   <Image src={gallery[0].src} alt={gallery[0].caption} fill sizes="240px" className="object-cover" priority />
-                </div>
+                </button>
                 <figcaption className="absolute inset-x-0 bottom-2 text-center font-hand text-xl text-[#222]">24 hour race crew</figcaption>
               </figure>
               <figure className="absolute right-0 top-32 w-56 bg-white p-2 pb-9 shadow-xl shadow-black/50" style={{ transform: "rotate(1.5deg)" }}>
-                <div className="relative aspect-[4/3]">
+                <button type="button" onClick={() => setPreview(gallery[1])} aria-label="View larger: {gallery[1].caption}" className="relative block aspect-[4/3] w-full cursor-zoom-in">
                   <Image src={gallery[1].src} alt={gallery[1].caption} fill sizes="224px" className="object-cover" />
-                </div>
+                </button>
                 <figcaption className="absolute inset-x-0 bottom-2 text-center font-hand text-xl text-[#222]">F1 weekend, Silverstone</figcaption>
               </figure>
               <div className="absolute bottom-0 left-6 w-44 bg-[#f6e27a] p-4 font-hand text-2xl leading-6 text-[#3b3200] shadow-xl shadow-black/50" style={{ transform: "rotate(-3deg)" }}>
@@ -116,6 +120,7 @@ export default function Home() {
               </div>
             ))}
           </section>
+          <p className="mx-auto mt-10 max-w-2xl text-center font-hand text-2xl leading-7 text-muted-foreground">Tell me what you need and I&apos;ll come back with a plan and a price before any work starts. I can build it, deploy it and host it for you.</p>
 
           {/* PROJECTS */}
           <div id="built" className="scroll-mt-8"><Heading note="the stuff I'm proudest of">Things I&apos;ve built</Heading></div>
@@ -220,7 +225,9 @@ export default function Home() {
           <div className="columns-1 gap-8 sm:columns-2 lg:columns-3">
             {gallery.map((g, i) => (
               <figure key={g.src} className="relative mb-8 break-inside-avoid bg-white p-2 shadow-xl shadow-black/50 transition-transform duration-300 hover:-translate-y-1">
-                <Image src={g.src} alt={`${g.event}: ${g.caption}`} width={g.width} height={g.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full" />
+                <button type="button" onClick={() => setPreview(g)} aria-label={`View larger: ${g.caption}`} className="block w-full cursor-zoom-in">
+                  <Image src={g.src} alt={`${g.event}: ${g.caption}`} width={g.width} height={g.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full" />
+                </button>
                 <figcaption className="px-1 pt-2 text-[#222]">
                   <span className="block font-hand text-2xl leading-6">{g.caption}</span>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-[#777]">{g.event}</span>
@@ -258,6 +265,7 @@ export default function Home() {
           <p>&copy; {new Date().getFullYear()} {site.name}</p>
           <p className="font-hand text-xl">made in Oxfordshire</p>
         </footer>
+        <Lightbox photo={preview} onClose={() => setPreview(null)} />
       </div>
     </>
   );
