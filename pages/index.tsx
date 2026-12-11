@@ -5,7 +5,7 @@ import { faArrowUpRightFromSquare, faEnvelope } from "@fortawesome/pro-duotone-s
 import { Typed } from "@/components/Typed";
 import { ContactForm } from "@/components/ContactForm";
 import { BrandIcon } from "@/components/Icons";
-import { gallery, pastProjects, process as steps, projects, roles, services, site, skills } from "@/data/site";
+import { gallery, pastProjects, process as steps, projects, roleGroups, services, site, skills } from "@/data/site";
 
 const tilt = [-2.2, 1.4, -1, 2, -1.6, 0.8, 1.8, -0.6];
 const rot = (i: number) => ({ transform: `rotate(${tilt[i % tilt.length]}deg)` });
@@ -173,14 +173,31 @@ export default function Home() {
               </div>
             </div>
             <ol className="relative space-y-5 border-l-2 border-dashed border-primary/40 pl-6">
-              {roles.map((l) => (
-                <li key={l.role + l.org} className="relative">
+              {roleGroups.map((g) => (
+                <li key={g.org} className="relative">
                   <span className="absolute -left-[1.95rem] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background" />
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <p className="font-semibold">{l.role} <span className="font-normal text-muted-foreground">at {l.org}</span></p>
-                    <span className="font-hand text-xl text-primary">{l.period}</span>
+                    <p className="font-semibold">
+                      {g.href ? <a href={g.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">{g.org}</a> : g.org}
+                    </p>
+                    <span className="font-hand text-xl text-primary">{g.period}</span>
                   </div>
-                  <p className="text-sm text-muted-foreground">{l.note}</p>
+                  <ul className="mt-2 space-y-3 border-l border-dashed pl-4">
+                    {g.roles.map((r) => (
+                      <li key={r.role}>
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                          <p className="text-sm font-medium">{r.role}</p>
+                          {r.period && g.roles.length > 1 && <span className="font-mono text-xs text-muted-foreground">{r.period}</span>}
+                        </div>
+                        <p className="text-sm text-muted-foreground">{r.note}</p>
+                        {r.links && (
+                          <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs">
+                            {r.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">{l.label} ↗</a>)}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ol>

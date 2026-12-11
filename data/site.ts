@@ -105,21 +105,46 @@ export const projects: Project[] = [
   },
 ];
 
-export type Role = { role: string; org: string; href?: string; period: string; note: string };
+export type Link = { label: string; href: string };
+export type Role = { role: string; period?: string; note: string; links?: Link[] };
+export type RoleGroup = { org: string; href?: string; period: string; roles: Role[] };
 
-export const roles: Role[] = [
-  { role: "Duty Manager", org: "Kart Silverstone", period: "Aug 2025 - Present", note: "Run the track and floor day to day. Built an internal tool that links our booking system and sends staff a daily summary." },
-  { role: "Marshal trainer and instructor", org: "Kart Silverstone", period: "Aug 2025 - Present", note: "Train marshals, and instruct one-to-one solo coaching sessions." },
-  { role: "First aider", org: "Kart Silverstone", period: "Nov 2026 - Present", note: "Qualified in Qualsafe Level 3 First Aid at Work in November 2026." },
-  { role: "Marshal and CCTV reviewer", org: "Championship events", period: "2026", note: "Marshalled and reviewed CCTV at EKS, EDKL, MSUK and Club100 events, and was picked as reviewer for the 2026 Rotax International Final." },
-  { role: "Event crew", org: "Silverstone", period: "2026", note: "F1 setup and gate security, plus stewarding at ELMs, BRSCC Finals, Ferrari Race Day and the MIA Tech Fair." },
-  { role: "Support / Developer", org: "TrackSim", href: "https://tracksim.app", period: "2023 - Present", note: "Handle support tickets and help develop and release bug fixes." },
-  { role: "Developer", org: "RedLight Roleplay", href: "https://redlightroleplay.com", period: "2026 - Present", note: "Built a custom police and EMS MDT, a banking system linked to lb-phone, and a self-storage system, all on QBox." },
-  { role: "Climbing Team Leader", org: "The Light, Banbury", period: "Jul 2024 - May 2026", note: "Led and instructed all climbing sessions, keeping participants safe and following rescue training protocols. Built a system to track climbing wall and belay maintenance." },
-  { role: "Leisure Technician", org: "The Light, Banbury", period: "Apr 2024 - May 2026", note: "Primary technician for the bowling lanes, coordinating site maintenance." },
-  { role: "Team Member", org: "The Light, Banbury", period: "Mar 2022 - Apr 2024", note: "Managed leisure bookings and covered bar service and cinema support." },
-  { role: "Crew Member", org: "McDonalds", period: "2020 - 2022", note: "Kitchen, drive thru and counter, and training new crew." },
-  { role: "Team Member", org: "MFA Bowl", period: "2017 - 2018", note: "Hosted parties and learned to maintain the lanes and machines." },
+export const roleGroups: RoleGroup[] = [
+  {
+    org: "Silverstone",
+    href: "https://www.silverstone.co.uk",
+    period: "Aug 2025 - Present",
+    roles: [
+      { role: "Duty Manager", period: "Aug 2025 - Present", note: "Run the track and floor day to day. Built an internal tool that links to our booking system, pulls in the day's sessions and builds a spreadsheet, which the team then fills in with the actual times and who ran each session.", links: [{ label: "Kart Silverstone", href: "https://www.kart.silverstone.co.uk" }] },
+      { role: "Marshal trainer and instructor", period: "Aug 2025 - Present", note: "Train marshals, and instruct one-to-one solo coaching sessions." },
+      { role: "First aider", period: "Nov 2026 - Present", note: "Qualified in Qualsafe Level 3 First Aid at Work in November 2026." },
+      { role: "Race official and steward", period: "2026", note: "Marshalled and worked as a race official and steward, reviewing incidents, at EKS, EDKL (England Deaf Karting League), MSUK and Club100 events. Picked as incident reviewer for the 2026 Rotax International Final.", links: [{ label: "Elite Karting Series", href: "https://elitekartingseries.co.uk" }, { label: "England Deaf Karting Association", href: "https://edka.org.uk" }, { label: "Motorsport UK", href: "https://www.motorsportuk.org" }, { label: "Club100", href: "https://club100.co.uk" }, { label: "Rotax Racing Club Finals", href: "https://www.rotax-racing.com/news/rotax-racing-club-finals-and-team-trophy-2026" }] },
+      { role: "Event crew", period: "2026", note: "F1 setup and gate security, plus stewarding at ELMs, BRSCC Finals, Ferrari Race Day and the MIA Tech Fair.", links: [{ label: "ELMS", href: "https://www.europeanlemansseries.com" }, { label: "BRSCC", href: "https://www.brscc.co.uk" }] },
+    ],
+  },
+  {
+    org: "TrackSim",
+    href: "https://tracksim.app",
+    period: "2023 - Present",
+    roles: [{ role: "Support / Developer", note: "Handle support tickets and help develop and release bug fixes." }],
+  },
+  {
+    org: "RedLight Roleplay",
+    href: "https://redlightroleplay.com",
+    period: "2026 - Present",
+    roles: [{ role: "Developer", note: "Built a custom police and EMS MDT, a banking system linked to lb-phone, and a self-storage system, all on QBox." }],
+  },
+  {
+    org: "The Light, Banbury",
+    period: "Mar 2022 - May 2026",
+    roles: [
+      { role: "Climbing Team Leader", period: "Jul 2024 - May 2026", note: "Led and instructed all climbing sessions, keeping participants safe and following rescue training protocols. Built a system to track climbing wall and belay maintenance." },
+      { role: "Leisure Technician", period: "Apr 2024 - May 2026", note: "Primary technician for the bowling lanes, coordinating site maintenance." },
+      { role: "Team Member", period: "Mar 2022 - Apr 2024", note: "Managed leisure bookings and covered bar service and cinema support." },
+    ],
+  },
+  { org: "McDonalds", period: "2020 - 2022", roles: [{ role: "Crew Member", note: "Kitchen, drive thru and counter, and training new crew." }] },
+  { org: "MFA Bowl", period: "2017 - 2018", roles: [{ role: "Team Member", note: "Hosted parties and learned to maintain the lanes and machines." }] },
 ];
 
 export const skills = ["TypeScript", "Next.js", "React", "Tailwind", "shadcn/ui", "Node.js", "Python / Django", "PHP / Laravel", "MySQL", "PostgreSQL", "Discord.js", "Docker", "Nginx / PM2"];
